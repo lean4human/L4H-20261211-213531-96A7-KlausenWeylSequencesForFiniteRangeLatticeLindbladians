@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-213531-96A7-KlausenWeylSequencesForFiniteRangeLatticeLindbladians",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be any bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $G>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of bounded jump operators on that space. Assume finite range and translation invariance as specified below. The jump operators may have any rank compatible with finite range. Consider the bounded Lindblad generator on $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ given by\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\nProve that for every $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there is a sequence $(\\rho_n)_{n\\in\\mathbb N}$ in $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ with\n$$\\|\\rho_n\\|_{\\mathrm{HS}}=1\\quad\\text{for all }n\\in\\mathbb N,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\nEquivalently, the approximate point spectrum of $\\mathcal L$ equals its complex spectrum.",
+          "title": "Klausen’s Weyl sequence question for lattice Lindbladians without the rank-one assumption",
+          "value": "This extension shows that every spectral value of a finite-range translation-invariant lattice Lindblad generator on Hilbert–Schmidt operators is detected by unit approximate eigenvectors, for all supported jump operators."
+        },
+        "zh": {
+          "statement": "设 $H$ 是 $\\ell^2(\\mathbb Z)$ 上任意有界自伴哈密顿算子，$G>0$，$(L_k)_{k\\in\\mathbb Z}$ 是该空间上的一族有界跳跃算子。假设满足下述有限程和平移不变条件。跳跃算子可取有限程条件允许的任意秩。考虑 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 上的有界 Lindblad 生成元\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\n证明对每个 $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$，都存在 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 中的序列 $(\\rho_n)_{n\\in\\mathbb N}$ 满足\n$$\\forall n\\in\\mathbb N,\\quad\\|\\rho_n\\|_{\\mathrm{HS}}=1,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\n等价地，$\\mathcal L$ 的近似点谱等于其复谱。",
+          "title": "Klausen 的格点 Lindblad 生成元 Weyl 序列去秩一假设问题",
+          "value": "该推广说明，对于满足有限程和平移不变条件的任意跳跃算子族，Hilbert–Schmidt 算子空间上生成元的每个谱点都可由单位近似特征向量检测。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik Ravn Klausen"
+        ],
+        "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet. The author asks whether the rank-one assumption can be removed from the theorems in Section Four. This subquestion concerns Theorem Four dot Four on page seven.",
+        "path": "README.md",
+        "prior_credit": "Klausen asks whether the rank-one assumption can be removed in Section Six, subsection Two. Theorem Four dot Four proves the rank-one case. The general case follows from Klausen’s direct integral and spectral union results by applying the finite-rank alternative on the fibers and localizing in quasimomentum.",
+        "revision": "05b533643fecd0d65c3c52dca24b088cbd66dd0b",
+        "sha256": "568cf3163a46139591125e857996a5fdcc82b5d2669ad43471bfe18a202c3c3e"
+      },
+      "state": "preparing",
+      "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
+    }
+  }
 }
