@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "Let $H$ be any bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $G>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of bounded jump operators on that space. Assume finite range and translation invariance as specified below. The jump operators may have any rank compatible with finite range. Consider the bounded Lindblad generator on $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ given by\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\nProve that for every $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there is a sequence $(\\rho_n)_{n\\in\\mathbb N}$ in $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ with\n$$\\|\\rho_n\\|_{\\mathrm{HS}}=1\\quad\\text{for all }n\\in\\mathbb N,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\nEquivalently, the approximate point spectrum of $\\mathcal L$ equals its complex spectrum.",
@@ -28,11 +28,11 @@
         "authors": [
           "Frederik Ravn Klausen"
         ],
-        "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet. The author asks whether the rank-one assumption can be removed from the theorems in Section Four. This subquestion concerns Theorem Four dot Four on page seven.",
+        "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet, applied to Theorem Four dot Four in Section Four, subsection Two, page seven. The general conclusion is a consequence of Theorem Three dot Two and Corollary Three dot Three on page five.",
         "path": "README.md",
-        "prior_credit": "Klausen asks whether the rank-one assumption can be removed in Section Six, subsection Two. Theorem Four dot Four proves the rank-one case. The general case follows from Klausen’s direct integral and spectral union results by applying the finite-rank alternative on the fibers and localizing in quasimomentum.",
-        "revision": "05b533643fecd0d65c3c52dca24b088cbd66dd0b",
-        "sha256": "568cf3163a46139591125e857996a5fdcc82b5d2669ad43471bfe18a202c3c3e"
+        "prior_credit": "Frederik Ravn Klausen posed the removal of rank one and proved the rank-one Weyl sequence theorem. His direct integral and spectral union results apply to arbitrary jumps of finite range. For each fiber, spectral values in the Laurent spectrum admit translated unit approximate eigenvectors that avoid the finite support of the perturbation. Outside the Laurent spectrum the finite-rank Fredholm alternative gives a fiber eigenvector. Norm continuity then lifts these unit fiber vectors to Weyl sequences for the full generator.",
+        "revision": "2d5628f0ace3fc26e88cd7696b49158051039af5",
+        "sha256": "906746e24aa0fe2c85cad1d402840a48d91840155dc0a1c0471feee76de513c7"
       },
       "state": "preparing",
       "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
