@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The radius can be zero and positive couplings have no upper bound. The zero coupling fails the hypothesis, and the Hamiltonian and all the jump operators themselves can be zero.",
+      "clause": "domain-and-coupling",
+      "conclusion": "These parameters and positivity describe the generator for which the Weyl property must hold for every spectral value. They are common to the entire sequence at a selected λ.",
+      "definitions": "The single-particle Hilbert space in §1.1 is ℓ²(ℤ). Its integer-indexed matrix coefficients give the types ℤ → ℤ → ℂ for h and ℤ → ℤ → ℤ → ℂ for ℓ.",
+      "dependencies": "The definition in §1.1 and the shift and support structure in §1.2 identify the model. Boundedness of the kernels as operators follows from the finite diagonal sum for H and finite blocks for Lk.",
+      "hypotheses": "On p. 2, §1.1 immediately after (1), Klausen specifies a bounded self-adjoint H, coupling G > 0, and Lk ∈ B(ℓ²(ℤ)). Hermitian symmetry of h records self-adjointness, and the finite-band and shift conditions give boundedness of the reconstructed operators.",
+      "nonvacuity": "The choice g = 1 with zero kernels and any natural radius gives the zero bounded generator on a nonzero Hilbert space with complex spectrum {0}.",
+      "quantifiers": "The target quantifies over a single r in ℕ, a real g, and both complex-valued kernels before imposing hypotheses. The inequality 0 < g selects exactly the positive real coupling.",
+      "scope_and_credit": "Klausen defines a single-particle model on the infinite one-dimensional lattice. The target retains that domain and coupling, using the matrix coefficients of the same Hamiltonian and jump operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The outer diagonals at |x−y| = r are allowed. At r = 0 a translation-invariant H can be any real scalar times the identity. The 2r bound for the loss and effective evolution is a separate derived bound.",
+      "clause": "hamiltonian-band",
+      "conclusion": "Together with the shift condition, Lean expresses exactly a self-adjoint Laurent Hamiltonian with diagonal band radius at most r. The English and Chinese notes explain the same source correction.",
+      "definitions": "The difference x−y labels a Laurent diagonal under the shift assumption. Appendix A.1, p. 15, defines an r-diagonal Laurent operator by the explicit cutoff a_d = 0 when |d| > r.",
+      "dependencies": "The p. 17 sentence specifies the Hamiltonian in the finite periodic construction before periodization, and the infinite-line example (22) on p. 8 confirms the same convention. Theorem 3.2 and the proof of Corollary 3.3 on p. 5 supply the effective finite Laurent band, with 2r used in the latter.",
+      "hypotheses": "Appendix B.1, p. 17, immediately after Lemma B.1 explicitly says “Suppose that H is a range-r, (self-adjoint) Laurent operator” and lists the diagonals from −r to r. Section 5, p. 8, expressly applies (Finite Range) to the nonzero nearest-neighbor H in (22). The Hamiltonian clause printed in §1.2 would force all entries to vanish if imposed for all jump indices k.",
+      "nonvacuity": "Equation (22) gives a nonzero example whose ±1 diagonals can both be nonzero at r = 1. Its matrix entries directly test the cutoff and show why the literal k-dependent Hamiltonian condition cannot govern this model.",
+      "quantifiers": "Every pair of integer sites is subject to Hermitian symmetry and the strict inequality r < |x−y|. The bound refers to the same single radius r for all sites.",
+      "scope_and_credit": "The band is Klausen’s Laurent convention for H supported by these direct passages. The correction preserves the separate jump cutoff of §1.2 and does not infer the Hamiltonian condition from a repository convention alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A site with distance exactly r is included, and the jump may reach both endpoints. The two sites of a nonzero matrix entry can then be 2r apart even though the block is centered at k.",
+      "clause": "jump-support-and-rank",
+      "conclusion": "The Lean support implication imposes no prescribed rank. It permits any local rank from zero up to the dimension 2r+1 of the block, with ranks equal for translated jumps.",
+      "definitions": "Section 1.2, p. 2, gives the jump support condition with max(|x−k|, |y−k|). Equivalently Lk = Pk Lk Pk for the projection Pk onto the sites from k−r to k+r.",
+      "dependencies": "The general part of Theorem 3.2, p. 5, uses locality of L0 and its translates to give a finite-rank perturbation in each fiber. The theorem states the rank-one formula (16) separately.",
+      "hypotheses": "The jump part of the source cutoff agrees verbatim in mathematical content with the Lean inequality. The separate (Rank 1) assumption in §1.2 is precisely the assumption §6.2, p. 14, asks about removing.",
+      "nonvacuity": "Take r = 1 and Lk the orthogonal projection onto span(δk, δk+1). This shift-covariant family has rank two at each site and meets the local support condition.",
+      "quantifiers": "For every k and every pair of integer sites x,y, exceeding the common radius at either site forces the corresponding jump matrix entry to vanish. Every finite block consistent with this and translation is quantified over.",
+      "scope_and_credit": "This clause implements Klausen’s removal of rank one for Theorem 4.4. Finite rank of the fibers is the consequence of support used in the source’s spectral decomposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lattice is all of ℤ, and iteration works for negative shifts as well. No wraparound, box boundary, or assumption of separate invariance in x or y is used.",
+      "clause": "joint-translation",
+      "conclusion": "The shifts of both spatial arguments and of the jump label in Lean recover the covariance used for Fourier decomposition in the common spatial direction.",
+      "definitions": "With Sδx = δx+1 as in §1.2, p. 2, (3), the matrix entries of SHS* and SLkS* at (x+1,y+1) equal the entries of H and Lk at (x,y).",
+      "dependencies": "Section 3.2, p. 4, uses covariance (4) and the basis change in (12) to turn joint translation into a shift in the first factor. Theorem 3.2 then applies the Fourier transform.",
+      "hypotheses": "The printed (TransInv) condition H = SHS* and Lk+1 = SLkS* gives both equalities. Equation (4) then gives covariance of the full generator under conjugation by S.",
+      "nonvacuity": "Both the nonzero nearest-neighbor Hamiltonian in (22) and the family of rank-two projections onto consecutive sites exhibit these equalities for all k, including negative k.",
+      "quantifiers": "The equality for h holds for all integer x,y and that for ℓ holds for all integer k,x,y. Iteration and the invertibility of adding one give the equalities for every integer translate.",
+      "scope_and_credit": "The two Lean equalities encode Klausen’s (TransInv) hypotheses on the data before forming the generator. They retain the matching source convention for the direction of the shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the gain, k lies within r of both x and y. In the left and right losses it lies within r of x and y respectively. Every nested sum that contributes to an output entry has finite support, including at r = 0.",
+      "clause": "lindblad-entries",
+      "conclusion": "The two manuscripts and Lean agree on the order of both commutator products, the gain adjoint, and the two factors of 1/2. The common g multiplies all three dissipative terms in each summand.",
+      "definitions": "Expanding (1) on p. 2 with matrix multiplication yields the commutator in lines 8–10. The gain uses ℓ(k,x,u)ρ(u,v) overline(ℓ(k,y,v)), and the two losses multiply on the left and right by the kernel of Lk*Lk.",
+      "dependencies": "The expansion uses the matrix-unit isometry and its product rule in §3.1, together with finite support. The form (1), vectorization (10), and boundedness proof in Appendix A.2 independently corroborate the adjoint placement.",
+      "hypotheses": "Equation (10) and the product rule (9), §3.1, p. 4, give Lk ⊗ (Lk*)ᵀ and both loss terms within the factor G. Equation (2) and the definition of F immediately afterward print Lk*ρLk for the gain, whereas (1), (10), and Lemma A.3’s proof on pp. 15–16 use LkρLk*.",
+      "nonvacuity": "With the admissible nonnormal jumps Lk = |δk⟩⟨δk+1|, the gain in (1) sends the population at k+1 to k. Reversing the adjoint would send it in the opposite direction.",
+      "quantifiers": "The formula defines an entry for arbitrary ρ and each integer pair x,y. The nested sums run over integer matrix indices and over every integer jump center k.",
+      "scope_and_credit": "The generator is Klausen’s bounded Hilbert–Schmidt Lindbladian of form (1), expressed in coordinates. The correction resolves inconsistent printing of the gain while retaining the placement of G in (10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Locality is a statement about each output matrix entry. The allowed operators and input vectors still range over the whole infinite lattice and the full Hilbert–Schmidt space.",
+      "clause": "bounded-hilbert-schmidt-realization",
+      "conclusion": "The pointwise compatibility clause identifies the unique operator unitarily realized from (1). Two candidates with those coordinates agree on all ρ because each output sequence is determined by its coordinates.",
+      "definitions": "In §3.1, p. 4, vec sends |δx⟩⟨δy| to δx ⊗ δy and is an isometric isomorphism. Thus lp (fun _ : ℤ × ℤ => ℂ) 2 represents the Hilbert–Schmidt space with precisely its norm.",
+      "dependencies": "The needed boundedness follows from (1), Proposition 1.1 and the weak convergence criterion in Lemma A.3. The positive partial sums are increasing and uniformly bounded, and so converge weakly.",
+      "hypotheses": "Proposition 1.1, p. 2, gives boundedness under covariance and finite range, using Lemma A.3, pp. 15–16. Both positive sums ∑Lk*Lk and ∑LkLk* have uniform bounds because the translated support blocks overlap each site at most 2r+1 times.",
+      "nonvacuity": "For each set of admissible data, H is a finite linear combination of shifts and the translated jump blocks have uniformly bounded norms. Proposition 1.1 with the overlap bounds realizes t, and the zero and rank-two models supply explicit cases.",
+      "quantifiers": "For each fixed admissible r,g,h,ℓ the target quantifies over every bounded complex-linear map t on lp of exponent 2 whose entries agree for every ρ,x,y.",
+      "scope_and_credit": "The target presents boundedness as the type of the realized operator and names its kernel explicitly. Source boundedness and uniqueness make the formal quantification equivalent to considering the generator in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The union covers endpoint fibers q = 0 and q = 2π. Their periodic coefficients agree, and one-sided neighborhoods already suffice for lifting an approximate eigenvector on the closed interval.",
+      "clause": "full-complex-spectrum",
+      "conclusion": "The full spectral domain includes the Laurent spectrum σ(T) and any spectral points added by F. It matches the λ-domain of the equality in Theorem 4.4.",
+      "definitions": "The relevant spectrum is that of the entire bounded operator on the Hilbert–Schmidt space. In Corollary 3.3, p. 5, (17) gives it as the union over q ∈ [0,2π] of σ(T(q)+F(q)).",
+      "dependencies": "The norm-continuous compact-interval result Theorem 2.3, p. 4, yields the exact union of (17). In Corollary 3.3 the fiber entries are finite trigonometric polynomials, and Lemma C.3, p. 19, gives the norm-continuity estimate for the Laurent part.",
+      "hypotheses": "Theorem 3.2 and Corollary 3.3 assume the Lindblad form (1), finite range and translation invariance for the decomposition and union. Their proof uses finite-rank F(q) and norm continuity. Corollary 3.4 on p. 6 adds rank one for its explicit scalar formula.",
+      "nonvacuity": "At g = 1, r = 1, H = 0 and Lk the projections onto δk and δk+1, the unit matrix |δ0⟩⟨δ0| is annihilated by all dissipative summands, so λ = 0 is spectral for actual rank-two data.",
+      "quantifiers": "After the operator is fixed, every complex λ subject to λ ∈ spectrum ℂ t is covered. The existential sequence therefore depends on the chosen spectral value.",
+      "scope_and_credit": "Klausen supplies the arbitrary-local-rank spectral union. His remark in §1.2 about nonpositive real parts is a spectral property, and the registered problem quantifies over whichever complex values belong to the actual spectrum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier over n includes n = 0. Every spectral value in the complex plane is covered, including λ = 0 when it is spectral. The source defines Weyl sequences solely by normalization and residual convergence.",
+      "clause": "pointwise-weyl-sequence",
+      "conclusion": "The remaining assertion is that every spectral value admits a unit approximate eigenvector sequence. This gives σ(L) ⊆ σ_appt(L), with the reverse inclusion from the definition in §4.2 or the bounded inverse inequality.",
+      "definitions": "Section 4.2, p. 7, immediately before Theorem 4.4 defines a Weyl sequence by ∥vn∥ = 1 and ∥(T−λ)vn∥ → 0. In Lean, λ • u n gives the scalar action of λI on the chosen vector.",
+      "dependencies": "Theorem 4.4 Step 2a handles Laurent values by translation. At a non-Laurent spectral value, use (17) and factor the fiber operator minus λ through the invertible Laurent part. The resulting noninvertible identity plus finite rank has a nonzero kernel by the Fredholm alternative. Localize in q using norm continuity as in Step 1.",
+      "hypotheses": "Theorem 4.4 keeps (Finite Range), (TransInv), and (Rank 1). The fifth bullet of §6.2, p. 14, asks “Find out whether the (Rank 1) assumption can be removed in the theorems in Section 4.” Applying that request to Theorem 4.4 keeps its other hypotheses and conclusion.",
+      "nonvacuity": "The normalized matrix |δ0⟩⟨δ0| gives a constant sequence at λ = 0 in the rank-two model above. For arbitrary fibers with no eigenvector at a Laurent spectral value, translated approximate eigenvectors provide the required nonzero unit vectors.",
+      "quantifiers": "For each λ in the complex spectrum there exists a sequence indexed by all natural numbers. Every term has norm one, and the residual norms converge along atTop to zero.",
+      "scope_and_credit": "The registered subquestion extends Theorem 4.4 specifically. Clause credit goes to Klausen for the §6.2 question, the rank-one result and the decomposition. His Step 2b uses the rank-one update, and the finite-rank Fredholm argument supports the extension.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f473e25f15673dfb2f83497b31177711e9e1971ba0c4ede86afa76a1c823b467",
+  "repository": "lean4human/L4H-20261211-213531-96A7-KlausenWeylSequencesForFiniteRangeLatticeLindbladians",
+  "reviewer_operation": "site-review-epCV1MWvUeNF7CCnE6eSxn-oZqDGi_CdtrTI0FwGxVs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The direct source passages account for the model, both finite-range clauses, positivity, self-adjointness, both shifts, the bounded Hilbert–Schmidt realization, and the quantifiers and limits in the conclusion. Where the source’s printing is ambiguous, §5 (22), Appendix A.1 and Appendix B.1 establish the Hamiltonian convention, and (1), (10) and Appendix A.2 establish the gain orientation. For every admissible kernel, H is a finite sum of shifts, and both positive jump product sums converge weakly by the uniform overlap bound. Thus (1) has a unique bounded coordinate realization and the Lean antecedent is substantive. In (17), choose a fiber q for any λ in the full spectrum. If λ belongs to σ(T(q)), T(q) is normal and commutes with shifts. For each unit approximate eigenvector, a sufficiently large shift makes the contribution of the local F(q) arbitrarily small. If λ lies outside σ(T(q)), write T(q)+F(q)−λI = (I+F(q)(T(q)−λI)⁻¹)(T(q)−λI). The first factor is noninvertible and is identity plus finite rank, hence has a nonzero kernel, giving a fiber eigenvector after applying the inverse Laurent factor. For either case, extend each unit vector constantly to a shrinking interval about q, intersect it with [0,2π], and normalize by the square root of the interval measure. Operator-norm continuity bounds the additional residual, and the unitary identification transfers the sequence back to Hilbert–Schmidt coordinates. Every λ from (17) is covered, with no rank bound beyond locality. This is the specific Weyl sequence instance of §6.2, and credit for the published Step 2b remains tied to its rank-one hypothesis.",
+  "source_digest": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81",
+  "target_id": "proposition"
+}

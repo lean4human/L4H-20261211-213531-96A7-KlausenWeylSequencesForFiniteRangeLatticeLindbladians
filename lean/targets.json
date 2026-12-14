@@ -24,6 +24,30 @@
           "value": "该推广说明，对于满足有限程和平移不变条件的任意跳跃算子族，Hilbert–Schmidt 算子空间上生成元的每个谱点都可由单位近似特征向量检测。"
         }
       },
+      "review": {
+        "boundary_cases": "The strict cutoff admits the radius endpoints, and radius zero is allowed. The loss and effective Laurent band can have radius 2r. Both the Laurent spectrum and any added spectrum are covered, with one-sided fiber neighborhoods allowed at the parameter endpoints.",
+        "correspondence": {
+          "conclusion": "Each λ in the complex spectrum of the full bounded generator has its own sequence of unit Hilbert–Schmidt vectors with residual tending to zero. Corollary 3.3 (17) concerns the full spectrum including the Laurent part and any additional spectral points due to the jumps.",
+          "correspondence": "Target.lean gives complex matrix kernels with the same support and translation conditions, expands the generator of (1) using the adjoint and coupling placement of (10), and identifies the bounded realization on complex lp of exponent 2. Its spectrum and norm convergence express the source’s per-point definition.",
+          "definitions": "Sections 1.1–1.2, p. 2, specify the lattice, generator, and translations. Section 3.1, p. 4, gives the isometric matrix-unit vectorization. Section 4.2, p. 7, defines a Weyl sequence by unit norms and residual norms tending to zero.",
+          "hypotheses": "The target retains bounded self-adjoint H, G > 0, local blocks for Lk, and joint translation. For H, Appendix B.1, p. 17, directly specifies a self-adjoint Laurent operator of range r, Appendix A.1, p. 15, specifies the diagonal cutoff, and §5, p. 8, (22) supplies the nonzero infinite-line example satisfying (Finite Range).",
+          "reviewer": "site-review-epCV1MWvUeNF7CCnE6eSxn-oZqDGi_CdtrTI0FwGxVs",
+          "scope": "The registered proposition is the one-dimensional infinite-volume Weyl sequence subquestion for Theorem 4.4. The published proof still uses rank one in Step 2b. Theorem 3.2 and Corollary 3.3 supply broader spectral input, and the finite-rank Fredholm step supplies the extension.",
+          "source_statement": "Klausen, arXiv:2206.09879v3 (29 September 2025), §6.2, p. 14, fifth bullet, asks whether (Rank 1) can be removed from Section 4 theorems. The registered question takes the instance for Theorem 4.4, p. 7, “σ_appt(L) = σ(L)”."
+        },
+        "dependencies": "Model and boundedness come from (1), (3)–(4), Proposition 1.1, and Lemma A.3. The vectorized kernel uses (9)–(10). Theorem 2.3, Theorem 3.2 and Corollary 3.3 provide the union, and the fiber construction combines §4.2, Laurent normality, the finite-rank Fredholm alternative, and norm continuity.",
+        "domains": "Sites and jump centers range over all integers. The radius and sequence indices are natural numbers and g is positive real. Kernel values, spectral parameters, and the scalar-linear Hilbert–Schmidt space are complex.",
+        "evidence": {
+          "audit_sha256": "515b277a232e653e3d28ead97c687e322ba13c6121380ea03a24efc1ddc9ffad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f473e25f15673dfb2f83497b31177711e9e1971ba0c4ede86afa76a1c823b467"
+        },
+        "nonvacuity": "For r = 1, g = 1, H = 0, and Lk projecting onto span(δk,δk+1), the jumps have rank two. The compatible generator kills the unit matrix |δ0⟩⟨δ0|, which furnishes a constant Weyl sequence at spectral value zero.",
+        "preparer": "site-publication-c888723ad683d3e2d6aa7036a352f870f1fdcbe9",
+        "reviewer": "site-review-epCV1MWvUeNF7CCnE6eSxn-oZqDGi_CdtrTI0FwGxVs",
+        "source_sha256": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81",
+        "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
+      },
       "source": {
         "authors": [
           "Frederik Ravn Klausen"
@@ -34,7 +58,7 @@
         "revision": "c888723ad683d3e2d6aa7036a352f870f1fdcbe9",
         "sha256": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
     }
   }

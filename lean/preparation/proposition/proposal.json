@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be any bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $G>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of bounded jump operators on that space. Assume finite range and translation invariance as specified below. The jump operators may have any rank compatible with finite range. Consider the bounded Lindblad generator on $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ given by",
+      "id": "domain-and-coupling",
+      "lean_fragment": "  ∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),\n    let entry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      -Complex.I *\n        (tsum (fun z : ℤ => h x z * ρ (z, y)) -\n          tsum (fun z : ℤ => ρ (x, z) * h z y)) +\n        (g : ℂ) * tsum (fun k : ℤ =>\n          tsum (fun u : ℤ => tsum (fun v : ℤ => ℓ k x u * ρ (u, v) * star (ℓ k y v))) -\n            (1 / 2 : ℂ) * tsum (fun z : ℤ =>\n              tsum (fun w : ℤ => star (ℓ k w x) * ℓ k w z) * ρ (z, y)) -\n            (1 / 2 : ℂ) * tsum (fun z : ℤ =>\n              ρ (x, z) * tsum (fun w : ℤ => star (ℓ k w z) * ℓ k w y)))\n    0 < g →\n    (∀ x y, h x y = star (h y x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a common radius $r\\in\\mathbb N$. For all $k,x,y\\in\\mathbb Z$ write $h(x,y)=\\langle\\delta_x,H\\delta_y\\rangle$ and $\\ell(k,x,y)=\\langle\\delta_x,L_k\\delta_y\\rangle$. Self-adjointness gives $h(x,y)=\\overline{h(y,x)}$. Finite range means\n$$|x-y|>r\\ \\Longrightarrow\\ h(x,y)=0,\\qquad \\max\\{|x-k|,|y-k|\\}>r\\ \\Longrightarrow\\ \\ell(k,x,y)=0.$$\nTranslation invariance means that for all these indices,\n$$h(x+1,y+1)=h(x,y),\\qquad \\ell(k+1,x+1,y+1)=\\ell(k,x,y).$$\nIn §1.2 (p. 2), the printed finite-range condition uses the jump index $k$ in the Hamiltonian clause. Applied for every $k$, that clause would force $H=0$. The Hamiltonian condition here is the banded Laurent convention used in the paper. Appendix A.1 (p. 15) defines the diagonal cutoff, Appendix B.1 (p. 17) explicitly uses a self-adjoint Laurent Hamiltonian of range $r$, and §5, Equation (22) (p. 8), gives a nonzero nearest-neighbor Hamiltonian satisfying finite range. Theorem 3.2 and the proof of Corollary 3.3 (p. 5) use the resulting finite-band Laurent representation of the effective evolution. The loss kernel can have band radius $2r$.",
+      "id": "hamiltonian-band",
+      "lean_fragment": "    (∀ x y, h x y = star (h y x)) →\n    (∀ x y, (r : ℤ) < |x - y| → h x y = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a common radius $r\\in\\mathbb N$. For all $k,x,y\\in\\mathbb Z$ write $h(x,y)=\\langle\\delta_x,H\\delta_y\\rangle$ and $\\ell(k,x,y)=\\langle\\delta_x,L_k\\delta_y\\rangle$. Self-adjointness gives $h(x,y)=\\overline{h(y,x)}$. Finite range means\n$$|x-y|>r\\ \\Longrightarrow\\ h(x,y)=0,\\qquad \\max\\{|x-k|,|y-k|\\}>r\\ \\Longrightarrow\\ \\ell(k,x,y)=0.$$",
+      "id": "jump-support-and-rank",
+      "lean_fragment": "    (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Translation invariance means that for all these indices,\n$$h(x+1,y+1)=h(x,y),\\qquad \\ell(k+1,x+1,y+1)=\\ell(k,x,y).$$",
+      "id": "joint-translation",
+      "lean_fragment": "    (∀ x y, h (x + 1) (y + 1) = h x y) →\n    (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$",
+      "id": "lindblad-entries",
+      "lean_fragment": "    let entry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      -Complex.I *\n        (tsum (fun z : ℤ => h x z * ρ (z, y)) -\n          tsum (fun z : ℤ => ρ (x, z) * h z y)) +\n        (g : ℂ) * tsum (fun k : ℤ =>\n          tsum (fun u : ℤ => tsum (fun v : ℤ => ℓ k x u * ρ (u, v) * star (ℓ k y v))) -\n            (1 / 2 : ℂ) * tsum (fun z : ℤ =>\n              tsum (fun w : ℤ => star (ℓ k w x) * ℓ k w z) * ρ (z, y)) -\n            (1 / 2 : ℂ) * tsum (fun z : ℤ =>\n              ρ (x, z) * tsum (fun w : ℤ => star (ℓ k w z) * ℓ k w y)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Matrix-unit vectorization in §3.1 identifies $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ isometrically with $E=\\ell^2(\\mathbb Z\\times\\mathbb Z;\\mathbb C)$. The generator above follows the Lindblad form (1) with the gain term and the placement of $G$ as in Equation (10). Equation (2) and the definition of the jump term immediately following it print the adjoint on the opposite factor from Equations (1) and (10). By finite range, each output entry depends on finitely many input entries. These entries determine the bounded operator in these coordinates, with boundedness as in Proposition 1.1. The definition in §4.2 requires unit norms and residual norms tending to zero.",
+      "id": "bounded-hilbert-schmidt-realization",
+      "lean_fragment": "    ∀ (t : lp (fun _ : ℤ × ℤ => ℂ) 2 →L[ℂ] lp (fun _ : ℤ × ℤ => ℂ) 2),\n      (∀ (ρ : lp (fun _ : ℤ × ℤ => ℂ) 2) (x y : ℤ), t ρ (x, y) = entry ρ x y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there is a sequence $(\\rho_n)_{n\\in\\mathbb N}$ in $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ with",
+      "id": "full-complex-spectrum",
+      "lean_fragment": "      ∀ λ : ℂ, λ ∈ spectrum ℂ t →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there is a sequence $(\\rho_n)_{n\\in\\mathbb N}$ in $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ with\n$$\\|\\rho_n\\|_{\\mathrm{HS}}=1\\quad\\text{for all }n\\in\\mathbb N,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\nEquivalently, the approximate point spectrum of $\\mathcal L$ equals its complex spectrum.",
+      "id": "pointwise-weyl-sequence",
+      "lean_fragment": "      ∀ λ : ℂ, λ ∈ spectrum ℂ t →\n        ∃ u : ℕ → lp (fun _ : ℤ × ℤ => ℂ) 2,\n          (∀ n, ‖u n‖ = 1) ∧\n          Filter.Tendsto (fun n => ‖t (u n) - λ • u n‖) Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c888723ad683d3e2d6aa7036a352f870f1fdcbe9",
+  "reading": {
+    "en": {
+      "contribution": "The registered problem isolates the removal of the rank-one hypothesis in Theorem 4.4. The source’s Laurent and finite-rank fiber decomposition supplies the two spectral cases. Translated Laurent approximate eigenvectors and the finite-rank Fredholm alternative give unit fiber vectors, which lift by norm continuity.",
+      "credit": "Frederik Ravn Klausen posed the rank-one removal question in arXiv:2206.09879v3, §6.2, p. 14, fifth bullet. He proved the rank-one Weyl sequence theorem in §4.2, Theorem 4.4, p. 7, and the general finite-range fiber decomposition and spectral union on p. 5.",
+      "motivation": "A translation-invariant lattice Lindbladian can be nonnormal. The question is whether every spectral value can still be detected by unit Hilbert–Schmidt operators whose eigenvalue residuals tend to zero when local jumps have arbitrary supported rank.",
+      "statement": "Let $H$ be any bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $G>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of bounded jump operators on that space. Assume finite range and translation invariance as specified below. The jump operators may have any rank compatible with finite range. Consider the bounded Lindblad generator on $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ given by\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\nProve that for every $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there is a sequence $(\\rho_n)_{n\\in\\mathbb N}$ in $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ with\n$$\\|\\rho_n\\|_{\\mathrm{HS}}=1\\quad\\text{for all }n\\in\\mathbb N,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\nEquivalently, the approximate point spectrum of $\\mathcal L$ equals its complex spectrum.",
+      "title": "Klausen’s Weyl sequence question for lattice Lindbladians without the rank-one assumption"
+    },
+    "zh": {
+      "contribution": "本题取定理 4.4 去掉秩一假设的情形。论文的 Laurent 算子加有限秩扰动的纤维分解给出两类谱点。Laurent 谱点可用平移后的近似特征向量处理，其余谱点可用有限秩 Fredholm 择一定理得到纤维特征向量，再由范数连续性构造全算子的 Weyl 序列。",
+      "credit": "Frederik Ravn Klausen 在 arXiv:2206.09879v3 第 14 页 §6.2 第五条提出去秩一问题，在第 7 页 §4.2 定理 4.4 证明秩一情形，并在第 5 页给出一般有限程情形的纤维分解和谱并公式。",
+      "motivation": "平移不变的格点 Lindblad 生成元可以是非正规算子。本题问，当局部跳跃算子取有限程允许的任意秩时，生成元的每个谱点是否仍可由残差范数趋于零的单位 Hilbert–Schmidt 算子序列检测。",
+      "statement": "设 $H$ 是 $\\ell^2(\\mathbb Z)$ 上任意有界自伴哈密顿算子，$G>0$，$(L_k)_{k\\in\\mathbb Z}$ 是该空间上的一族有界跳跃算子。假设满足本题假设部分所列的有限程和平移不变条件。跳跃算子可取有限程条件允许的任意秩。考虑 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 上的有界 Lindblad 生成元\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\n证明对每个 $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$，都存在 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 中的序列 $(\\rho_n)_{n\\in\\mathbb N}$ 满足\n$$\\forall n\\in\\mathbb N,\\quad\\|\\rho_n\\|_{\\mathrm{HS}}=1,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\n等价地，$\\mathcal L$ 的近似点谱等于其复谱。",
+      "title": "Klausen 的格点 Lindblad 生成元 Weyl 序列去秩一假设问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-213531-96A7-KlausenWeylSequencesForFiniteRangeLatticeLindbladians",
+  "review_scope": {
+    "boundary_cases": "The strict cutoff admits the radius endpoints, and radius zero is allowed. The loss and effective Laurent band can have radius 2r. Both the Laurent spectrum and any added spectrum are covered, with one-sided fiber neighborhoods allowed at the parameter endpoints.",
+    "correspondence": {
+      "conclusion": "Each λ in the complex spectrum of the full bounded generator has its own sequence of unit Hilbert–Schmidt vectors with residual tending to zero. Corollary 3.3 (17) concerns the full spectrum including the Laurent part and any additional spectral points due to the jumps.",
+      "correspondence": "Target.lean gives complex matrix kernels with the same support and translation conditions, expands the generator of (1) using the adjoint and coupling placement of (10), and identifies the bounded realization on complex lp of exponent 2. Its spectrum and norm convergence express the source’s per-point definition.",
+      "definitions": "Sections 1.1–1.2, p. 2, specify the lattice, generator, and translations. Section 3.1, p. 4, gives the isometric matrix-unit vectorization. Section 4.2, p. 7, defines a Weyl sequence by unit norms and residual norms tending to zero.",
+      "hypotheses": "The target retains bounded self-adjoint H, G > 0, local blocks for Lk, and joint translation. For H, Appendix B.1, p. 17, directly specifies a self-adjoint Laurent operator of range r, Appendix A.1, p. 15, specifies the diagonal cutoff, and §5, p. 8, (22) supplies the nonzero infinite-line example satisfying (Finite Range).",
+      "reviewer": "site-review-epCV1MWvUeNF7CCnE6eSxn-oZqDGi_CdtrTI0FwGxVs",
+      "scope": "The registered proposition is the one-dimensional infinite-volume Weyl sequence subquestion for Theorem 4.4. The published proof still uses rank one in Step 2b. Theorem 3.2 and Corollary 3.3 supply broader spectral input, and the finite-rank Fredholm step supplies the extension.",
+      "source_statement": "Klausen, arXiv:2206.09879v3 (29 September 2025), §6.2, p. 14, fifth bullet, asks whether (Rank 1) can be removed from Section 4 theorems. The registered question takes the instance for Theorem 4.4, p. 7, “σ_appt(L) = σ(L)”."
+    },
+    "dependencies": "Model and boundedness come from (1), (3)–(4), Proposition 1.1, and Lemma A.3. The vectorized kernel uses (9)–(10). Theorem 2.3, Theorem 3.2 and Corollary 3.3 provide the union, and the fiber construction combines §4.2, Laurent normality, the finite-rank Fredholm alternative, and norm continuity.",
+    "domains": "Sites and jump centers range over all integers. The radius and sequence indices are natural numbers and g is positive real. Kernel values, spectral parameters, and the scalar-linear Hilbert–Schmidt space are complex.",
+    "nonvacuity": "For r = 1, g = 1, H = 0, and Lk projecting onto span(δk,δk+1), the jumps have rank two. The compatible generator kills the unit matrix |δ0⟩⟨δ0|, which furnishes a constant Weyl sequence at spectral value zero.",
+    "preparer": "site-publication-c888723ad683d3e2d6aa7036a352f870f1fdcbe9",
+    "reviewer": "site-review-epCV1MWvUeNF7CCnE6eSxn-oZqDGi_CdtrTI0FwGxVs",
+    "source_sha256": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81",
+    "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik Ravn Klausen"
+    ],
+    "locator": "Page 14, Section 6.2, “Further questions”, fifth bullet, applied to Theorem 4.4 in Section 4.2 on page 7.",
+    "path": "README.md",
+    "prior_credit": "Frederik Ravn Klausen posed the removal of rank one and proved the rank-one Weyl sequence theorem. The published proof of Theorem 4.4 in this version still uses rank one in Step 2b. His Theorem 3.2 and Corollary 3.3 provide the finite-rank fiber decomposition and the spectral union under finite range and translation invariance. For this subquestion, translated Laurent approximate eigenvectors handle the Laurent spectrum, and the finite-rank Fredholm alternative supplies fiber eigenvectors at the other spectral values. Norm continuity gives Weyl sequences for the full generator.",
+    "revision": "c888723ad683d3e2d6aa7036a352f870f1fdcbe9",
+    "sha256": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81"
+  },
+  "source_digest": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81",
+  "sources": {
+    "README.md": {
+      "sha256": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ENNReal\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),\n    let entry (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n      -Complex.I *\n        (tsum (fun z : ℤ => h x z * ρ (z, y)) -\n          tsum (fun z : ℤ => ρ (x, z) * h z y)) +\n        (g : ℂ) * tsum (fun k : ℤ =>\n          tsum (fun u : ℤ => tsum (fun v : ℤ => ℓ k x u * ρ (u, v) * star (ℓ k y v))) -\n            (1 / 2 : ℂ) * tsum (fun z : ℤ =>\n              tsum (fun w : ℤ => star (ℓ k w x) * ℓ k w z) * ρ (z, y)) -\n            (1 / 2 : ℂ) * tsum (fun z : ℤ =>\n              ρ (x, z) * tsum (fun w : ℤ => star (ℓ k w z) * ℓ k w y)))\n    0 < g →\n    (∀ x y, h x y = star (h y x)) →\n    (∀ x y, (r : ℤ) < |x - y| → h x y = 0) →\n    (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0) →\n    (∀ x y, h (x + 1) (y + 1) = h x y) →\n    (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y) →\n    ∀ (t : lp (fun _ : ℤ × ℤ => ℂ) 2 →L[ℂ] lp (fun _ : ℤ × ℤ => ℂ) 2),\n      (∀ (ρ : lp (fun _ : ℤ × ℤ => ℂ) 2) (x y : ℤ), t ρ (x, y) = entry ρ x y) →\n      ∀ λ : ℂ, λ ∈ spectrum ℂ t →\n        ∃ u : ℕ → lp (fun _ : ℤ × ℤ => ℂ) 2,\n          (∀ n, ‖u n‖ = 1) ∧\n          Filter.Tendsto (fun n => ‖t (u n) - λ • u n‖) Filter.atTop (nhds (0 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
+  },
+  "target_id": "proposition"
+}
