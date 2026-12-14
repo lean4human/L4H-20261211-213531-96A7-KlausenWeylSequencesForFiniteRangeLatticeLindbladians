@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Let $H$ be any bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $G>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of bounded jump operators on that space. Assume finite range and translation invariance as specified below. The jump operators may have any rank compatible with finite range. Consider the bounded Lindblad generator on $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ given by\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\nProve that for every $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there is a sequence $(\\rho_n)_{n\\in\\mathbb N}$ in $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ with\n$$\\|\\rho_n\\|_{\\mathrm{HS}}=1\\quad\\text{for all }n\\in\\mathbb N,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\nEquivalently, the approximate point spectrum of $\\mathcal L$ equals its complex spectrum.",
@@ -19,7 +19,7 @@
           "value": "This extension shows that every spectral value of a finite-range translation-invariant lattice Lindblad generator on Hilbert–Schmidt operators is detected by unit approximate eigenvectors, for all supported jump operators."
         },
         "zh": {
-          "statement": "设 $H$ 是 $\\ell^2(\\mathbb Z)$ 上任意有界自伴哈密顿算子，$G>0$，$(L_k)_{k\\in\\mathbb Z}$ 是该空间上的一族有界跳跃算子。假设满足下述有限程和平移不变条件。跳跃算子可取有限程条件允许的任意秩。考虑 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 上的有界 Lindblad 生成元\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\n证明对每个 $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$，都存在 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 中的序列 $(\\rho_n)_{n\\in\\mathbb N}$ 满足\n$$\\forall n\\in\\mathbb N,\\quad\\|\\rho_n\\|_{\\mathrm{HS}}=1,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\n等价地，$\\mathcal L$ 的近似点谱等于其复谱。",
+          "statement": "设 $H$ 是 $\\ell^2(\\mathbb Z)$ 上任意有界自伴哈密顿算子，$G>0$，$(L_k)_{k\\in\\mathbb Z}$ 是该空间上的一族有界跳跃算子。假设满足本题假设部分所列的有限程和平移不变条件。跳跃算子可取有限程条件允许的任意秩。考虑 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 上的有界 Lindblad 生成元\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+G\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\n证明对每个 $\\lambda\\in\\sigma_{\\mathbb C}(\\mathcal L)$，都存在 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 中的序列 $(\\rho_n)_{n\\in\\mathbb N}$ 满足\n$$\\forall n\\in\\mathbb N,\\quad\\|\\rho_n\\|_{\\mathrm{HS}}=1,\\qquad \\lim_{n\\to\\infty}\\|\\mathcal L(\\rho_n)-\\lambda\\rho_n\\|_{\\mathrm{HS}}=0.$$\n等价地，$\\mathcal L$ 的近似点谱等于其复谱。",
           "title": "Klausen 的格点 Lindblad 生成元 Weyl 序列去秩一假设问题",
           "value": "该推广说明，对于满足有限程和平移不变条件的任意跳跃算子族，Hilbert–Schmidt 算子空间上生成元的每个谱点都可由单位近似特征向量检测。"
         }
@@ -28,11 +28,11 @@
         "authors": [
           "Frederik Ravn Klausen"
         ],
-        "locator": "Section Six, subsection Two, Further questions, page fourteen, fifth bullet, applied to Theorem Four dot Four in Section Four, subsection Two, page seven. The general conclusion is a consequence of Theorem Three dot Two and Corollary Three dot Three on page five.",
+        "locator": "Page 14, Section 6.2, “Further questions”, fifth bullet, applied to Theorem 4.4 in Section 4.2 on page 7.",
         "path": "README.md",
-        "prior_credit": "Frederik Ravn Klausen posed the removal of rank one and proved the rank-one Weyl sequence theorem. His direct integral and spectral union results apply to arbitrary jumps of finite range. For each fiber, spectral values in the Laurent spectrum admit translated unit approximate eigenvectors that avoid the finite support of the perturbation. Outside the Laurent spectrum the finite-rank Fredholm alternative gives a fiber eigenvector. Norm continuity then lifts these unit fiber vectors to Weyl sequences for the full generator.",
-        "revision": "2d5628f0ace3fc26e88cd7696b49158051039af5",
-        "sha256": "906746e24aa0fe2c85cad1d402840a48d91840155dc0a1c0471feee76de513c7"
+        "prior_credit": "Frederik Ravn Klausen posed the removal of rank one and proved the rank-one Weyl sequence theorem. The published proof of Theorem 4.4 in this version still uses rank one in Step 2b. His Theorem 3.2 and Corollary 3.3 provide the finite-rank fiber decomposition and the spectral union under finite range and translation invariance. For this subquestion, translated Laurent approximate eigenvectors handle the Laurent spectrum, and the finite-rank Fredholm alternative supplies fiber eigenvectors at the other spectral values. Norm continuity gives Weyl sequences for the full generator.",
+        "revision": "c888723ad683d3e2d6aa7036a352f870f1fdcbe9",
+        "sha256": "aa5b1867a7b525769257e8c2e94e0d5c23cc61efd74dfd82c59c4fa000d8dd81"
       },
       "state": "preparing",
       "target_digest": "c8a87a1a7860775b300700c697944ea0c20cc7eafdf809cbfb43435c219a0be4"
